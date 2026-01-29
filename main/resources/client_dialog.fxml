@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<DialogPane fx:id="dialogPane" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="repairshop.controller.dialogs.ClientDialogController">
+
+    <header>
+        <Label fx:id="headerLabel" text="Новый клиент"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    </header>
+
+    <content>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="15" style="-fx-padding: 10;">
+                <!-- Основная информация -->
+                <VBox spacing="5">
+                    <Label text="Основная информация" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="ФИО*:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="fullNameField" promptText="Иванов Иван Иванович"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+                        <Label text="Телефон*:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="phoneField" promptText="+7-912-345-67-89"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Button fx:id="checkPhoneBtn" text="Проверить"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white;"
+                                GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+                        <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="emailField" promptText="client@example.com"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+                        <Label text="Тип клиента:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="typeCombo" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String value="NEW"/>
+                                    <String value="REGULAR"/>
+                                    <String value="CORPORATE"/>
+                                    <String value="VIP"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- Адрес -->
+                <VBox spacing="5">
+                    <Label text="Адрес" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <TextField fx:id="addressField" promptText="ул. Примерная, д. 123, кв. 45"/>
+                </VBox>
+
+                <!-- Для юридических лиц -->
+                <VBox fx:id="corporateSection" spacing="5" visible="false">
+                    <Label text="Информация для юридических лиц"
+                           style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Название компании:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="companyField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Контактное лицо:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="contactPersonField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="ИНН:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="innField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Скидка -->
+                <VBox spacing="5">
+                    <Label text="Скидка" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <HBox spacing="10">
+                        <ComboBox fx:id="discountTypeCombo" prefWidth="150">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String value="NONE"/>
+                                    <String value="PERCENTAGE"/>
+                                    <String value="FIXED"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                        <TextField fx:id="discountValueField" promptText="Значение" prefWidth="100"/>
+                        <Label fx:id="discountUnitLabel"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Предпочтительный способ связи -->
+                <VBox spacing="5">
+                    <Label text="Предпочтительный способ связи"
+                           style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <ComboBox fx:id="contactMethodCombo" prefWidth="200">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String value="PHONE"/>
+                                <String value="EMAIL"/>
+                                <String value="WHATSAPP"/>
+                                <String value="TELEGRAM"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                </VBox>
+
+                <!-- Источник клиента -->
+                <VBox spacing="5">
+                    <Label text="Откуда узнал о нас?" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <ComboBox fx:id="sourceCombo" prefWidth="200">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String value="WALK_IN"/>
+                                <String value="RECOMMENDATION"/>
+                                <String value="WEBSITE"/>
+                                <String value="SOCIAL_MEDIA"/>
+                                <String value="ADVERTISEMENT"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                </VBox>
+
+                <!-- Примечания -->
+                <VBox spacing="5">
+                    <Label text="Примечания" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <TextArea fx:id="notesArea" promptText="Дополнительная информация о клиенте..."
+                              prefRowCount="3" wrapText="true"/>
+                </VBox>
+
+                <!-- История (только при редактировании) -->
+                <VBox fx:id="historySection" spacing="5" visible="false">
+                    <Label text="Статистика" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <GridPane hgap="10" vgap="5">
+                        <Label text="Всего заказов:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="totalOrdersLabel" text="0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Общая сумма:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="totalSpentLabel" text="0 руб." GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Средний чек:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="avgOrderLabel" text="0 руб." GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Дата регистрации:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="regDateLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </content>
+
+</DialogPane>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.collections.FXCollections?>
+
+<?import java.lang.String?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" spacing="15">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- Заголовок -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox>
+            <Label text="Статистика и аналитика" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Анализ работы мастерской и ключевые показатели" style="-fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Период -->
+        <HBox spacing="10" alignment="CENTER">
+            <Label text="Период:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="periodCombo">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Январь 2024"/>
+                        <String fx:value="Декабрь 2023"/>
+                        <String fx:value="Ноябрь 2023"/>
+                        <String fx:value="Октябрь 2023"/>
+                        <String fx:value="Сентябрь 2023"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <Button text="📊 Сформировать отчет"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </HBox>
+
+    <!-- Ключевые показатели -->
+    <GridPane hgap="15" vgap="15">
+        <!-- Строка 1 -->
+        <VBox alignment="CENTER" style="-fx-background-color: #3498db; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.hgrow="ALWAYS">
+            <Label text="Общая выручка" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="245,800 ₽" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="+12% к прошлому месяцу" style="-fx-text-fill: #aed6f1; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <VBox alignment="CENTER" style="-fx-background-color: #2ecc71; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS">
+            <Label text="Количество заказов" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="78" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="+8% к прошлому месяцу" style="-fx-text-fill: #abebc6; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <VBox alignment="CENTER" style="-fx-background-color: #e74c3c; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="0" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS">
+            <Label text="Возвраты/Отмены" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="3" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="-25% к прошлому месяцу" style="-fx-text-fill: #f1948a; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <VBox alignment="CENTER" style="-fx-background-color: #f39c12; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="0" GridPane.columnIndex="3" GridPane.hgrow="ALWAYS">
+            <Label text="Средний чек" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="3,151 ₽" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="+4% к прошлому месяцу" style="-fx-text-fill: #f8c471; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <!-- Строка 2 -->
+        <VBox alignment="CENTER" style="-fx-background-color: #9b59b6; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.hgrow="ALWAYS">
+            <Label text="Прибыль" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="128,400 ₽" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="Рентабельность: 52%" style="-fx-text-fill: #d7bde2; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <VBox alignment="CENTER" style="-fx-background-color: #1abc9c; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS">
+            <Label text="Затраты на запчасти" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="86,500 ₽" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="45% от выручки" style="-fx-text-fill: #a3e4d7; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <VBox alignment="CENTER" style="-fx-background-color: #34495e; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="1" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS">
+            <Label text="Зарплаты" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="42,800 ₽" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="22% от выручки" style="-fx-text-fill: #aeb6bf; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <VBox alignment="CENTER" style="-fx-background-color: #d35400; -fx-padding: 20; -fx-background-radius: 10;"
+              GridPane.rowIndex="1" GridPane.columnIndex="3" GridPane.hgrow="ALWAYS">
+            <Label text="Среднее время ремонта" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Label text="2.3 дня" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="-0.5 дня к прошлому месяцу" style="-fx-text-fill: #edbb99; -fx-font-size: 12px;"/>
+        </VBox>
+    </GridPane>
+
+    <!-- Графики -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- График 1 -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+            <Label text="Динамика выручки по неделям" style="-fx-font-weight: bold;"/>
+            <BarChart fx:id="revenueChart">
+                <xAxis>
+                    <CategoryAxis label="Недели"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Выручка, тыс. руб."/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+
+        <!-- График 2 -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+            <Label text="Распределение заказов по типам устройств" style="-fx-font-weight: bold;"/>
+            <PieChart fx:id="deviceTypeChart"/>
+        </VBox>
+    </HBox>
+
+    <!-- Дополнительная статистика -->
+    <HBox spacing="20">
+        <!-- Топ сотрудников -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+            <Label text="Топ сотрудников месяца" style="-fx-font-weight: bold;"/>
+            <TableView prefHeight="200">
+                <columns>
+                    <TableColumn text="Сотрудник" prefWidth="150"/>
+                    <TableColumn text="Заказов" prefWidth="80"/>
+                    <TableColumn text="Выручка" prefWidth="100"/>
+                    <TableColumn text="Рейтинг" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Популярные запчасти -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+            <Label text="Популярные запчасти" style="-fx-font-weight: bold;"/>
+            <TableView prefHeight="200">
+                <columns>
+                    <TableColumn text="Запчасть" prefWidth="150"/>
+                    <TableColumn text="Использовано" prefWidth="100"/>
+                    <TableColumn text="Оборот" prefWidth="100"/>
+                    <TableColumn text="Остаток" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Кнопки отчетов -->
+        <VBox spacing="10" prefWidth="200">
+            <Label text="Отчеты" style="-fx-font-weight: bold;"/>
+            <Button text="📄 Ежедневный отчет"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="📅 Месячный отчет"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="💰 Финансовый отчет"
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="🔧 Отчет по ремонтам"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Button text="📦 Отчет по складу"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="🖨 Печать всех отчетов"
+                    style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+</VBox>

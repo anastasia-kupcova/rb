@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="repairshop.controller.AuthController"
+      alignment="CENTER" spacing="20"
+      style="-fx-background-color: #f5f7fa; -fx-padding: 40;">
+
+    <Label text="Регистрация временно недоступна"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Label text="Используйте демо-вход с логином: admin и паролем: admin123"
+           style="-fx-text-fill: #7f8c8d;"/>
+
+    <Button text="Вернуться к входу" onAction="#switchToLogin"
+            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 30;"/>
+
+    <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #ddd;">
+        <Label text="Для разработчиков:" style="-fx-font-weight: bold;"/>
+        <Label text="1. Проверьте структуру таблицы users в MySQL"/>
+        <Label text="2. Убедитесь, что пароль хэширован правильно"/>
+        <Label text="3. Очистите кэш проекта"/>
+    </VBox>
+
+</VBox>

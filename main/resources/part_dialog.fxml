@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="repairshop.controller.dialogs.PartDialogController"
+            prefWidth="600" prefHeight="650">
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Добавить/Редактировать запчасть"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                <Separator/>
+
+                <GridPane hgap="10" vgap="15">
+                    <Label text="Название*:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="nameField" promptText="Например: Экран iPhone 12"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+                    <Label fx:id="nameErrorLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                           GridPane.columnSpan="2" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Категория*:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="categoryCombo" promptText="Выберите категорию"
+                              GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+                    <Label fx:id="categoryErrorLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                           GridPane.columnSpan="2" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Производитель:" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="manufacturerField" promptText="Apple, Samsung и т.д."
+                               GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+                    <Label text="Артикул:" GridPane.rowIndex="5" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="partNumberField" promptText="Уникальный номер"
+                               GridPane.rowIndex="5" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+                    <Label text="Количество*:" GridPane.rowIndex="6" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="quantityField" promptText="0"
+                               GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                    <Label fx:id="quantityErrorLabel" GridPane.rowIndex="7" GridPane.columnIndex="1"
+                           style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Мин. кол-во*:" GridPane.rowIndex="6" GridPane.columnIndex="2"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="minQuantityField" promptText="5"
+                               GridPane.rowIndex="6" GridPane.columnIndex="3"/>
+                    <Label fx:id="minQuantityErrorLabel" GridPane.rowIndex="7" GridPane.columnIndex="3"
+                           style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Цена закупки*:" GridPane.rowIndex="8" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="purchasePriceField" promptText="0.00"
+                               GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                    <Label fx:id="purchasePriceErrorLabel" GridPane.rowIndex="9" GridPane.columnIndex="1"
+                           style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Цена продажи*:" GridPane.rowIndex="8" GridPane.columnIndex="2"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="salePriceField" promptText="0.00"
+                               GridPane.rowIndex="8" GridPane.columnIndex="3"/>
+                    <Label fx:id="salePriceErrorLabel" GridPane.rowIndex="9" GridPane.columnIndex="3"
+                           style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Поставщик:" GridPane.rowIndex="10" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="supplierField" promptText="Название поставщика"
+                               GridPane.rowIndex="10" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+                    <Label text="Место хранения:" GridPane.rowIndex="11" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="locationField" promptText="Стеллаж А, полка 3"
+                               GridPane.rowIndex="11" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+                    <Label text="Описание:" GridPane.rowIndex="12" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="descriptionArea" promptText="Дополнительная информация..."
+                              GridPane.rowIndex="12" GridPane.columnIndex="1" GridPane.columnSpan="3"
+                              prefRowCount="3" wrapText="true"/>
+                </GridPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT"
+              style="-fx-padding: 15 20 20 20; -fx-background-color: #f8f9fa;">
+            <Button fx:id="cancelButton" text="Отмена"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-pref-width: 80;"/>
+            <Button fx:id="saveButton" text="Сохранить"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 100;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

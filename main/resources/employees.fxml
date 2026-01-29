@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+
+    <!-- Заголовок -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox>
+            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Сотрудники" />
+            <Label style="-fx-text-fill: #7f8c8d;" text="Управление персоналом и графиком работы" />
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <!-- Статистика -->
+        <HBox spacing="15">
+            <VBox alignment="CENTER" style="-fx-background-color: #3498db; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label style="-fx-text-fill: white; -fx-font-size: 11px;" text="Всего сотрудников" />
+                <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="8" />
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #27ae60; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label style="-fx-text-fill: white; -fx-font-size: 11px;" text="На работе сейчас" />
+                <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="6" />
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #f39c12; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label style="-fx-text-fill: white; -fx-font-size: 11px;" text="На больничном" />
+                <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="1" />
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <!-- Основной контент -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Левая часть: список сотрудников -->
+        <VBox prefWidth="350" spacing="10">
+            <!-- Поиск -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField prefWidth="200" promptText="Поиск сотрудника..." />
+                <Button style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Найти" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" text="➕ Добавить" />
+            </HBox>
+
+            <!-- Список сотрудников -->
+            <VBox spacing="5" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 10;">
+                <!-- Элемент сотрудника -->
+                <HBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-border-radius: 3;">
+                    <VBox>
+                        <Label style="-fx-font-weight: bold;" text="Смирнов Алексей" />
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Старший мастер" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label style="-fx-font-size: 12px;" text="🟢" />
+                </HBox>
+
+                <HBox spacing="10" style="-fx-padding: 10; -fx-border-radius: 3;">
+                    <VBox>
+                        <Label style="-fx-font-weight: bold;" text="Козлова Ирина" />
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Администратор" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label style="-fx-font-size: 12px;" text="🟢" />
+                </HBox>
+
+                <HBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-border-radius: 3;">
+                    <VBox>
+                        <Label style="-fx-font-weight: bold;" text="Волков Дмитрий" />
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Мастер по пайке" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label style="-fx-font-size: 12px;" text="🟡" />
+                </HBox>
+
+                <HBox spacing="10" style="-fx-padding: 10; -fx-border-radius: 3;">
+                    <VBox>
+                        <Label style="-fx-font-weight: bold;" text="Орлова Мария" />
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Приемщик" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label style="-fx-font-size: 12px;" text="🔴" />
+                </HBox>
+            </VBox>
+
+            <!-- График работы -->
+            <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+                <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Сегодня на работе" />
+                <VBox spacing="5">
+                    <HBox>
+                        <Label style="-fx-font-weight: bold;" text="Смирнов А." />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="9:00 - 18:00" />
+                    </HBox>
+                    <HBox>
+                        <Label style="-fx-font-weight: bold;" text="Козлова И." />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="10:00 - 19:00" />
+                    </HBox>
+                    <HBox>
+                        <Label style="-fx-font-weight: bold;" text="Волков Д." />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="8:00 - 17:00" />
+                    </HBox>
+                </VBox>
+            </VBox>
+        </VBox>
+
+        <!-- Правая часть: детали и управление -->
+        <VBox spacing="15" HBox.hgrow="ALWAYS">
+            <!-- Детали сотрудника -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 20;">
+                <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Детали сотрудника" />
+
+                <GridPane hgap="15" vgap="10">
+                    <Label style="-fx-font-weight: bold;" text="ФИО:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label text="Смирнов Алексей Викторович" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-font-weight: bold;" text="Должность:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label text="Старший мастер" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label style="-fx-font-weight: bold;" text="Дата найма:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label text="15.03.2022" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label style="-fx-font-weight: bold;" text="Телефон:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <Label text="+7 (912) 345-67-89" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label style="-fx-font-weight: bold;" text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <Label text="alexey.smirnov@techservice.ru" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                    <Label style="-fx-font-weight: bold;" text="Ставка в час:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <Label text="500 руб./час" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                    <Label style="-fx-font-weight: bold;" text="Отработано в месяц:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                    <Label text="120 часов" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                    <Label style="-fx-font-weight: bold;" text="Зарплата:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                    <Label style="-fx-text-fill: #27ae60; -fx-font-weight: bold;" text="60,000 руб." GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                    <Label style="-fx-font-weight: bold;" text="Специализация:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                    <Label text="Ноутбуки, моноблоки, пайка BGA" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+
+                <!-- Кнопки управления -->
+                <HBox spacing="10" style="-fx-padding: 20 0 0 0;">
+                    <Button style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-pref-width: 120;" text="✏ Редактировать" />
+                    <Button style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 140;" text="📊 Отчет по работе" />
+                    <Button style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-pref-width: 140;" text="💰 Расчет зарплаты" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-pref-width: 100;" text="Уволить" />
+                </HBox>
+            </VBox>
+
+            <!-- Статистика работы -->
+            <HBox spacing="15">
+                <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-weight: bold;" text="Выполнено за месяц" />
+                    <HBox alignment="CENTER">
+                        <Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #3498db;" text="24" />
+                        <Label style="-fx-font-size: 14px; -fx-padding: 0 0 0 5;" text="заказа" />
+                    </HBox>
+                    <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Среднее: 1.2 заказа/день" />
+                </VBox>
+
+                <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-weight: bold;" text="Рейтинг" />
+                    <HBox alignment="CENTER">
+                        <Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #f39c12;" text="4.8" />
+                        <Label style="-fx-font-size: 14px; -fx-padding: 0 0 0 5;" text="/5" />
+                    </HBox>
+                    <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="47 отзывов" />
+                </VBox>
+
+                <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-weight: bold;" text="Текущие задачи" />
+                    <HBox alignment="CENTER">
+                        <Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #9b59b6;" text="3" />
+                        <Label style="-fx-font-size: 14px; -fx-padding: 0 0 0 5;" text="активных" />
+                    </HBox>
+                    <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;" text="Завершено 12/15" />
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+</VBox>

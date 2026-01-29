@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<DialogPane fx:id="dialogPane" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="repairshop.controller.dialogs.OrderDialogController">
+
+    <header>
+        <Label fx:id="headerLabel" text="Новый заказ"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    </header>
+
+    <content>
+        <VBox spacing="15" style="-fx-padding: 10;">
+            <!-- Клиент -->
+            <VBox spacing="5">
+                <Label text="Клиент*" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="clientCombo" promptText="Выберите клиента..."
+                              prefWidth="300"/>
+                    <Button fx:id="newClientBtn" text="Новый клиент"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                </HBox>
+                <Label fx:id="clientInfoLabel" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Устройство -->
+            <VBox spacing="5">
+                <Label text="Устройство*" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="deviceTypeCombo" promptText="Тип устройства"
+                              prefWidth="150">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String value="SMARTPHONE"/>
+                                <String value="TABLET"/>
+                                <String value="LAPTOP"/>
+                                <String value="DESKTOP"/>
+                                <String value="MONITOR"/>
+                                <String value="PRINTER"/>
+                                <String value="OTHER"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <TextField fx:id="brandField" promptText="Бренд (Apple, Samsung...)"
+                               prefWidth="150"/>
+                    <TextField fx:id="modelField" promptText="Модель" prefWidth="150"/>
+                </HBox>
+                <TextField fx:id="serialField" promptText="Серийный номер (если есть)"/>
+            </VBox>
+
+            <!-- Проблема -->
+            <VBox spacing="5">
+                <Label text="Описание проблемы*" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="problemArea" promptText="Подробное описание проблемы..."
+                          prefRowCount="3" wrapText="true"/>
+            </VBox>
+
+            <!-- Комплектность -->
+            <VBox spacing="5">
+                <Label text="Комплектность" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <CheckBox fx:id="hasChargerCheck" text="Зарядное устройство"/>
+                    <CheckBox fx:id="hasCableCheck" text="Кабель"/>
+                    <CheckBox fx:id="hasCaseCheck" text="Чехол"/>
+                    <CheckBox fx:id="hasBoxCheck" text="Упаковка"/>
+                </HBox>
+            </VBox>
+
+            <!-- Срочность и сроки -->
+            <GridPane hgap="10" vgap="10">
+                <Label text="Срочность:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="urgencyCombo" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String value="STANDARD"/>
+                            <String value="EXPRESS"/>
+                            <String value="VIP"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Предварительная стоимость:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       style="-fx-font-weight: bold;"/>
+                <HBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <TextField fx:id="estimatedCostField" prefWidth="100"/>
+                    <Label text="руб."/>
+                </HBox>
+
+                <Label text="Ориентировочная дата готовности:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       style="-fx-font-weight: bold;"/>
+                <DatePicker fx:id="completionDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Ответственный мастер:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                       style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="technicianCombo" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                          promptText="Выберите мастера..."/>
+            </GridPane>
+
+            <!-- Дополнительная информация -->
+            <VBox spacing="5">
+                <Label text="Дополнительная информация" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="notesArea" promptText="Внутренние заметки..."
+                          prefRowCount="2" wrapText="true"/>
+            </VBox>
+
+            <!-- Внешний вид устройства -->
+            <VBox spacing="5">
+                <Label text="Внешний вид устройства" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="appearanceArea"
+                          promptText="Описание внешнего вида, повреждений, царапин..."
+                          prefRowCount="2" wrapText="true"/>
+            </VBox>
+        </VBox>
+    </content>
+
+    <expandableContent>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Предварительная диагностика" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="preDiagnosisArea"
+                      promptText="Результаты предварительной диагностики..."
+                      prefRowCount="3" wrapText="true"/>
+        </VBox>
+    </expandableContent>
+
+</DialogPane>

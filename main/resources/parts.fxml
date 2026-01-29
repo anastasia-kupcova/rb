@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" spacing="15">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- Заголовок и статистика -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox>
+            <Label text="Склад запчастей" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Учет запчастей и управление складом" style="-fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Быстрая статистика -->
+        <HBox spacing="15">
+            <VBox alignment="CENTER" style="-fx-background-color: #3498db; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="Всего позиций" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label text="156" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #f39c12; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="На исходе" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label text="12" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #27ae60; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="Общая стоимость" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label text="458,200 ₽" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <!-- Панель поиска и фильтрации -->
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label text="Поиск:" style="-fx-font-weight: bold;"/>
+        <TextField promptText="Название, артикул, производитель..." prefWidth="300"/>
+
+        <Label text="Категория:" style="-fx-font-weight: bold; -fx-padding: 0 0 0 20;"/>
+        <ComboBox prefWidth="150">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Все категории"/>
+                    <String fx:value="Экраны"/>
+                    <String fx:value="Батареи"/>
+                    <String fx:value="Корпуса"/>
+                    <String fx:value="Платы"/>
+                    <String fx:value="Разъемы"/>
+                    <String fx:value="Инструменты"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <CheckBox text="Только на исходе" style="-fx-padding: 0 0 0 20;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Найти" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Сбросить" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Основной контент -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Левая часть: форма и кнопки -->
+        <VBox spacing="15" prefWidth="350">
+            <!-- Форма добавления/редактирования -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 20;">
+                <Label text="Добавить/Редактировать запчасть"
+                       style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2c3e50;"/>
+
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Название:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField promptText="Например: Экран iPhone 12" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Категория:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox promptText="Выберите категорию" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Экраны"/>
+                                <String fx:value="Батареи"/>
+                                <String fx:value="Корпуса"/>
+                                <String fx:value="Платы"/>
+                                <String fx:value="Разъемы"/>
+                                <String fx:value="Инструменты"/>
+                                <String fx:value="Другое"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <Label text="Производитель:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField promptText="Apple, Samsung и т.д." GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Количество:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <HBox spacing="5" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                        <TextField promptText="0" prefWidth="80"/>
+                        <Label text="Мин. кол-во:" style="-fx-padding: 0 5 0 10;"/>
+                        <TextField promptText="0" prefWidth="50"/>
+                    </HBox>
+
+                    <Label text="Цены:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <HBox spacing="5" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                        <TextField promptText="Закупка" prefWidth="100"/>
+                        <TextField promptText="Продажа" prefWidth="100"/>
+                    </HBox>
+
+                    <Label text="Поставщик:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField promptText="Название поставщика" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Место хранения:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <TextField promptText="Стеллаж, полка" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="10" style="-fx-padding: 15 0 0 0;">
+                    <Button text="Сохранить"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 100;"/>
+                    <Button text="Очистить"
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-pref-width: 100;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Быстрые действия -->
+            <VBox spacing="8" style="-fx-background-color: #f8f9fa; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+                <Label text="Быстрые действия" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                <Button text="📦 Заказать у поставщика"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+                <Button text="📄 Инвентаризация"
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+                <Button text="📊 Отчет по остаткам"
+                        style="-fx-background-color: #1abc9c; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+                <Button text="📤 Экспорт в Excel"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;"/>
+            </VBox>
+        </VBox>
+
+        <!-- Правая часть: таблица -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <!-- Кнопки управления таблицей -->
+            <HBox spacing="10">
+                <Button text="➕ Добавить"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="✏ Редактировать"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button text="🗑 Удалить"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button text="📋 Импорт"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🖨 Печать ценников"
+                        style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-padding: 10 20;"/>
+            </HBox>
+
+            <!-- Таблица запчастей -->
+            <TableView VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" prefWidth="50"/>
+                    <TableColumn text="Название" prefWidth="200"/>
+                    <TableColumn text="Категория" prefWidth="100"/>
+                    <TableColumn text="Производитель" prefWidth="120"/>
+                    <TableColumn text="Кол-во" prefWidth="60"/>
+                    <TableColumn text="Мин." prefWidth="50"/>
+                    <TableColumn text="Закупка" prefWidth="80"/>
+                    <TableColumn text="Продажа" prefWidth="80"/>
+                    <TableColumn text="Поставщик" prefWidth="150"/>
+                    <TableColumn text="Место" prefWidth="100"/>
+                </columns>
+
+                <!-- Пример данных -->
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <!-- Данные будут загружаться из контроллера -->
+                    </FXCollections>
+                </items>
+            </TableView>
+
+            <!-- Пагинация -->
+            <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                <Button text="← Назад" style="-fx-background-color: transparent; -fx-border-color: #ddd;"/>
+                <Label text="Страница 1 из 5"/>
+                <Button text="Вперед →" style="-fx-background-color: transparent; -fx-border-color: #ddd;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Всего: 156 записей" style="-fx-text-fill: #7f8c8d;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+</VBox>

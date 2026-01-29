@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="repairshop.controller.OrdersController" spacing="15">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- Заголовок и статистика -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox>
+            <Label text="Заказы на ремонт" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Управление всеми заказами мастерской" style="-fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Быстрая статистика -->
+        <HBox spacing="15">
+            <VBox alignment="CENTER" style="-fx-background-color: #3498db; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="Всего заказов" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label fx:id="totalOrdersLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #f39c12; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="В работе" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label fx:id="inProgressLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #e74c3c; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="Ожидает запчасти" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label fx:id="waitingPartsLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <!-- Панель поиска и фильтрации -->
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label text="Поиск:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="searchField" promptText="ID, клиент, устройство..." prefWidth="250"/>
+
+        <Label text="Статус:" style="-fx-font-weight: bold; -fx-padding: 0 0 0 20;"/>
+        <ComboBox fx:id="statusFilter" prefWidth="150"/>
+
+        <Label text="Дата с:" style="-fx-font-weight: bold; -fx-padding: 0 0 0 20;"/>
+        <DatePicker fx:id="dateFromPicker"/>
+
+        <Label text="по:" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="dateToPicker"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Найти" onAction="#handleSearch"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Основной контент -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Таблица и кнопки управления -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <!-- Кнопки управления -->
+            <HBox spacing="10">
+                <Button text="➕ Новый заказ" onAction="#handleAddOrder"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="✏ Редактировать" onAction="#handleEditOrder"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button text="🔄 Изменить статус" onAction="#handleChangeStatus"
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button text="🖨 Печать" onAction="#handlePrint"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="📊 Экспорт"
+                        style="-fx-background-color: #1abc9c; -fx-text-fill: white; -fx-padding: 10 20;"/>
+            </HBox>
+
+            <!-- Таблица заказов -->
+            <!-- Таблица заказов -->
+            <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="orderNumberColumn" text="№" prefWidth="50"/>
+                    <TableColumn fx:id="clientColumn" text="Клиент" prefWidth="150"/>
+                    <TableColumn fx:id="deviceColumn" text="Устройство" prefWidth="150"/>
+                    <TableColumn fx:id="dateColumn" text="Дата" prefWidth="100"/>
+                    <TableColumn fx:id="statusColumn" text="Статус" prefWidth="100"/>
+                    <TableColumn fx:id="costColumn" text="Сумма" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Боковая панель -->
+        <VBox spacing="15" prefWidth="300">
+            <!-- Детали заказа -->
+            <VBox spacing="5" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+                <Label text="Детали заказа" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+                <TextArea fx:id="detailsArea" prefRowCount="12" wrapText="true"
+                          editable="false" style="-fx-border-color: #ddd;"/>
+            </VBox>
+
+            <!-- Быстрые действия -->
+            <VBox fx:id="quickActionsPanel" spacing="5"
+                  style="-fx-background-color: #f8f9fa; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+                <Label text="Быстрые действия" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+            </VBox>
+        </VBox>
+    </HBox>
+
+</VBox>

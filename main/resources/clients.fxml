@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.collections.FXCollections?>
+
+<?import java.lang.String?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="repairshop.controller.ClientsController"
+      spacing="15">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- Заголовок -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox>
+            <Label text="Клиенты" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="База клиентов и история заказов" style="-fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Статистика -->
+        <HBox spacing="15">
+            <VBox alignment="CENTER" style="-fx-background-color: #3498db; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="Всего клиентов" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label fx:id="totalClientsLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #27ae60; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="Постоянные" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label fx:id="regularClientsLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" style="-fx-background-color: #f39c12; -fx-padding: 10 15; -fx-background-radius: 5;">
+                <Label text="Новые (месяц)" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Label fx:id="newClientsLabel" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <!-- Панель поиска и фильтров -->
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label text="Поиск:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="searchField" promptText="ФИО, телефон, email..." prefWidth="250"/>
+
+        <Label text="Тип:" style="-fx-font-weight: bold; -fx-padding: 0 0 0 20;"/>
+        <ComboBox fx:id="typeFilter" prefWidth="120" value="Все клиенты"/>
+
+        <Label text="Сортировка:" style="-fx-font-weight: bold; -fx-padding: 0 0 0 20;"/>
+        <ComboBox fx:id="sortCombo" prefWidth="150" value="По дате регистрации"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Найти" onAction="#handleSearch"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Экспорт" onAction="#handleExport"
+                style="-fx-background-color: #1abc9c; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Основной контент -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Левая часть: список клиентов -->
+        <VBox spacing="10" prefWidth="400">
+            <!-- Кнопки управления -->
+            <HBox spacing="10">
+                <Button text="➕ Добавить клиента" onAction="#handleAddClient"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 150;"/>
+                <Button text="📧 Массовая рассылка"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 150;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="📋 Импорт"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+            </HBox>
+
+            <!-- Список клиентов -->
+            <TableView fx:id="clientsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="nameColumn" text="ФИО" prefWidth="150"/>
+                    <TableColumn fx:id="phoneColumn" text="Телефон" prefWidth="120"/>
+                    <TableColumn fx:id="emailColumn" text="Email" prefWidth="150"/>
+                    <TableColumn fx:id="ordersColumn" text="Заказов" prefWidth="70"/>
+                    <TableColumn fx:id="spentColumn" text="Сумма" prefWidth="100"/>
+                    <TableColumn fx:id="typeColumn" text="Тип" prefWidth="90"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Правая часть: детали клиента -->
+        <VBox spacing="15" HBox.hgrow="ALWAYS">
+            <!-- Карточка клиента -->
+            <VBox spacing="15" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 20;">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox>
+                        <Label fx:id="detailNameLabel" text="" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                        <Label fx:id="detailTypeLabel" text="" style="-fx-text-fill: #f39c12; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="detailIdLabel" text="" style="-fx-text-fill: #7f8c8d;"/>
+                </HBox>
+
+                <Separator/>
+
+                <GridPane hgap="15" vgap="10">
+                    <Label text="Телефон:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailPhoneLabel" text="" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Button text="Позвонить" onAction="#handleCall" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 12px;"/>
+
+                    <Label text="Email:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailEmailLabel" text="" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Button text="Написать" onAction="#handleEmail" GridPane.rowIndex="1" GridPane.columnIndex="2"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 12px;"/>
+
+                    <Label text="Адрес:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailAddressLabel" text="" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+                    <Label text="Дата регистрации:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailRegDateLabel" text="" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Всего заказов:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailTotalOrdersLabel" text="0" GridPane.rowIndex="4" GridPane.columnIndex="1" style="-fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+
+                    <Label text="Общая сумма:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailTotalSpentLabel" text="0 руб." GridPane.rowIndex="5" GridPane.columnIndex="1" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+
+                    <Label text="Средний чек:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailAvgOrderLabel" text="0 руб." GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="Последний заказ:" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="detailLastOrderLabel" text="" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <TextArea fx:id="detailNotesArea" promptText="Примечания о клиенте..." prefRowCount="3"
+                          style="-fx-border-color: #ddd; -fx-border-radius: 3;"/>
+
+                <!-- Кнопки управления -->
+                <HBox spacing="10">
+                    <Button text="✏ Редактировать" onAction="#handleEditClient"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-pref-width: 120;"/>
+                    <Button text="📋 Новый заказ" onAction="#handleNewOrder"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 120;"/>
+                    <Button text="📧 Отправить скидку" onAction="#handleSendDiscount"
+                            style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-pref-width: 140;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Архивировать"
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-pref-width: 120;"/>
+                </HBox>
+            </VBox>
+
+            <!-- История заказов -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-padding: 15;">
+                <Label text="История заказов" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+                <TableView fx:id="orderHistoryTable" prefHeight="150">
+                    <columns>
+                        <TableColumn text="№" prefWidth="50"/>
+                        <TableColumn text="Дата" prefWidth="100"/>
+                        <TableColumn text="Устройство" prefWidth="150"/>
+                        <TableColumn text="Проблема" prefWidth="200"/>
+                        <TableColumn text="Статус" prefWidth="100"/>
+                        <TableColumn text="Сумма" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </HBox>
+
+</VBox>

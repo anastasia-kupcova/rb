@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="repairshop.controller.MainController">
+
+    <!-- Верхняя панель -->
+    <top>
+        <HBox fx:id="topMenuBar" alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: linear-gradient(to right, #2c3e50, #3498db);">
+            <padding><Insets bottom="15" left="20" right="20" top="15" /></padding>
+
+            <!-- Логотип и название -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label style="-fx-font-size: 24px;" text="🔧" />
+                <VBox spacing="2">
+                    <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="ТехноСервис" />
+                    <Label style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;" text="Управление ремонтной мастерской" />
+                </VBox>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Уведомления и пользователь -->
+            <HBox alignment="CENTER" spacing="15">
+                <Button fx:id="notificationsBtn" onAction="#showNotifications" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 16px;" text="🔔" />
+                <Label fx:id="notificationsLabel" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                <Separator orientation="VERTICAL" style="-fx-background-color: rgba(255,255,255,0.3);" />
+                <Label fx:id="userLabel" style="-fx-text-fill: white;" />
+                <Button onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" text="Выход" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Боковое меню -->
+    <left>
+        <VBox fx:id="sideMenu" prefWidth="200" spacing="5" style="-fx-background-color: #34495e;">
+            <padding><Insets bottom="20" left="10" right="10" top="20" /></padding>
+
+            <Label style="-fx-text-fill: #95a5a6; -fx-font-weight: bold; -fx-padding: 0 0 10 0;" text="МЕНЮ" />
+
+            <Button fx:id="ordersBtn" onAction="#handleOrders" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 12 15;" text="📋 Заказы" />
+            <Button fx:id="partsBtn" onAction="#handleParts" style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12 15;" text="🔩 Запчасти" />
+            <Button fx:id="employeesBtn" onAction="#handleEmployees" style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12 15;" text="👥 Сотрудники" />
+            <Button fx:id="clientsBtn" onAction="#handleClients" style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12 15;" text="👤 Клиенты" />
+            <Button fx:id="statisticsBtn" onAction="#handleStatistics" style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12 15;" text="📊 Статистика" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Separator style="-fx-background-color: rgba(255,255,255,0.1);" />
+
+            <Button onAction="#handleReports" style="-fx-background-color: transparent; -fx-text-fill: #bdc3c7; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 15;" text="📄 Отчеты" />
+            <Button onAction="#handleSettings" style="-fx-background-color: transparent; -fx-text-fill: #bdc3c7; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 10 15;" text="⚙ Настройки" />
+        </VBox>
+    </left>
+
+    <!-- Нижняя панель -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" prefHeight="0.0" prefWidth="472.0" spacing="20" style="-fx-background-color: #2c3e50; -fx-padding: 10 20; -fx-pref-height: 23;">
+            <Region HBox.hgrow="ALWAYS" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

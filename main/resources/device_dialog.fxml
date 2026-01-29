@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<DialogPane fx:id="dialogPane" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="repairshop.controller.dialogs.DeviceDialogController">
+
+    <header>
+        <Label fx:id="headerLabel" text="Новое устройство"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    </header>
+
+    <content>
+        <VBox spacing="15" style="-fx-padding: 10;">
+            <!-- Владелец -->
+            <VBox spacing="5">
+                <Label text="Владелец" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="clientCombo" promptText="Выберите клиента..."
+                              prefWidth="300"/>
+                    <Button fx:id="newClientBtn" text="Новый клиент"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                </HBox>
+                <Label fx:id="clientInfoLabel" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Основная информация -->
+            <VBox spacing="5">
+                <Label text="Основная информация" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Тип устройства*:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="typeCombo" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String value="SMARTPHONE"/>
+                                <String value="TABLET"/>
+                                <String value="LAPTOP"/>
+                                <String value="DESKTOP"/>
+                                <String value="MONITOR"/>
+                                <String value="PRINTER"/>
+                                <String value="OTHER"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <Label text="Бренд*:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="brandField" promptText="Apple, Samsung, Lenovo..."
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Модель*:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="modelField" promptText="iPhone 12, Galaxy S21..."
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Серийный номер:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="serialField" promptText="Уникальный серийный номер"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Цвет:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="colorField" promptText="Черный, серебристый..."
+                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Год выпуска:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="yearField" promptText="2023" prefWidth="80"
+                               GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Гарантия -->
+            <VBox spacing="5">
+                <Label text="Гарантия" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <HBox spacing="10">
+                    <CheckBox fx:id="hasWarrantyCheck" text="На гарантии"/>
+                    <DatePicker fx:id="warrantyDatePicker" promptText="Действует до..."
+                                disable="true"/>
+                </HBox>
+            </VBox>
+
+            <!-- Характеристики -->
+            <VBox spacing="5">
+                <Label text="Технические характеристики" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <TextArea fx:id="specsArea"
+                          promptText="Процессор, память, ОС, особенности..."
+                          prefRowCount="3" wrapText="true"/>
+            </VBox>
+
+            <!-- Состояние -->
+            <VBox spacing="5">
+                <Label text="Состояние устройства" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Общее состояние:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="conditionCombo" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String value="NEW"/>
+                                <String value="GOOD"/>
+                                <String value="FAIR"/>
+                                <String value="POOR"/>
+                                <String value="BROKEN"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <Label text="Повреждения:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="damageArea" prefRowCount="2" wrapText="true"
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- История ремонтов -->
+            <VBox fx:id="repairHistorySection" spacing="5" visible="false">
+                <Label text="История ремонтов" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <TableView fx:id="repairHistoryTable" prefHeight="150">
+                    <columns>
+                        <TableColumn text="Дата" prefWidth="100"/>
+                        <TableColumn text="Проблема" prefWidth="200"/>
+                        <TableColumn text="Стоимость" prefWidth="100"/>
+                        <TableColumn text="Статус" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Примечания -->
+            <VBox spacing="5">
+                <Label text="Примечания" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <TextArea fx:id="notesArea" promptText="Дополнительная информация..."
+                          prefRowCount="2" wrapText="true"/>
+            </VBox>
+        </VBox>
+    </content>
+
+</DialogPane>
